@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popitdaddy | Product Concept & Formulation Brief</title>
+    <meta name="description"
+        content="Technical brief and product concept for Popitdaddy sexual wellness and intimacy range. Prepared for manufacturing and formulation partners.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --surface-color: #1a1a1a;
+            --accent-color: #c5a059;
+            /* Gold/Champagne */
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 6rem);
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.8s;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            animation: bounce 2s infinite;
+        }
+
+        /* Concept Section */
+        .section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition-smooth);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .content-label {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 500px;
+        }
+
+        /* Product Showcase */
+        .image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 1s ease;
+        }
+
+        .image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Product Cards */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .product-card {
+            background: var(--surface-color);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-list {
+            list-style: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .card-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-list li::before {
+            content: '→';
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        /* Technical Specs */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 3rem;
+        }
+
+        .specs-table th,
+        .specs-table td {
+            text-align: left;
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .specs-table th {
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 100px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Sticky Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 1.2rem;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--accent-color);
+            color: #000;
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+            margin-top: 2rem;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">POPITDADDY</a>
+            <div class="nav-links">
+                <a href="#concept">Concept</a>
+                <a href="#catalog">Catalog</a>
+                <a href="#technical">Technical</a>
+                <a href="#sensory">Sensory</a>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <span class="hero-subtitle">Popitdaddy</span>
+        <h1 class="hero-title">Product & Concept<br>Technical Brief 2026</h1>
+        <p style="margin-top: 1rem;"><a href="https://popitdaddy.com" target="_blank" style="color: var(--accent-color); text-decoration: none; font-size: 1.1rem; border-bottom: 1px solid var(--accent-color); padding-bottom: 2px;">popitdaddy.com</a></p>
+        <div class="scroll-indicator">Scroll to Explore</div>
+    </header>
+
+    <div class="container">
+        <!-- Brand Concept -->
+        <section class="section" id="concept">
+            <div class="grid">
+                <div>
+                    <span class="content-label">The Vision</span>
+                    <h2 class="section-title">Redefining Intimacy Through Science.</h2>
+                    <p class="section-desc">Popitdaddy is more than a wellness brand; it's a sensory ecosystem designed
+                        for the modern adult. We combine pharmaceutical-grade efficacy with luxury aesthetics to create
+                        products that empower confidence and deepen connection.</p>
+                </div>
+                <div class="image-wrapper">
+                    <img src="lineup.png" alt="Popitdaddy Product Lineup">
+                </div>
+            </div>
+        </section>
+
+        <!-- Full Product Catalog -->
+        <section class="section" id="catalog">
+            <span class="content-label" style="text-align: center; display: block;">2026 Collection</span>
+            <h2 class="section-title" style="text-align: center;">Full Product Catalog</h2>
+            
+            <div class="product-grid">
+                <!-- Noir & Or Parfum -->
+                <div class="product-card">
+                    <div class="image-wrapper" style="margin-bottom: 1.5rem; height: 300px; background: #111;">
+                        <img src="products/perfume.png" alt="Noir & Or Parfum" style="height: 100%; width: 100%; object-fit: contain;">
+                    </div>
+                    <h3 class="card-title">Noir & Or Parfum</h3>
+                    <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1rem;">An intoxicating blend of mystery and elegance. The scent of confidence.</p>
+                    <ul class="card-list">
+                        <li>Eau de Parfum concentration</li>
+                        <li>Matte black glass bottle</li>
+                        <li>Sustainably sourced ingredients</li>
+                        <li>Cruelty-free and vegan</li>
+                    </ul>
+                </div>
+
+                <!-- Confidence Control Spray -->
+                <div class="product-card">
+                    <div class="image-wrapper" style="margin-bottom: 1.5rem; height: 300px; background: #111;">
+                        <img src="products/spray.png" alt="Confidence Control Spray" style="height: 100%; width: 100%; object-fit: contain;">
+                    </div>
+                    <h3 class="card-title">Confidence Control Spray</h3>
+                    <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1rem;">Empower your performance with our premium control spray.</p>
+                    <ul class="card-list">
+                        <li>Fast-acting formula</li>
+                        <li>Premium ingredients</li>
+                        <li>Discreet application</li>
+                        <li>Prolonged performance</li>
+                    </ul>
+                </div>
+
+                <!-- Intimacy Massage Oil -->
+                <div class="product-card">
+                    <div class="image-wrapper" style="margin-bottom: 1.5rem; height: 300px; background: #111;">
+                        <img src="products/oil.png" alt="Intimacy Massage Oil" style="height: 100%; width: 100%; object-fit: contain;">
+                    </div>
+                    <h3 class="card-title">Intimacy Massage Oil</h3>
+                    <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1rem;">Sleek, sophisticated, and formulated for deep connection.</p>
+                    <ul class="card-list">
+                        <li>Warming sensation</li>
+                        <li>Non-sticky feel</li>
+                        <li>Aromatic blend</li>
+                        <li>Body safe</li>
+                    </ul>
+                </div>
+
+                <!-- Pleasure Enhancing Gel -->
+                <div class="product-card">
+                    <div class="image-wrapper" style="margin-bottom: 1.5rem; height: 300px; background: #111;">
+                        <img src="products/gel.png" alt="Pleasure Enhancing Gel" style="height: 100%; width: 100%; object-fit: contain;">
+                    </div>
+                    <h3 class="card-title">Pleasure Enhancing Gel</h3>
+                    <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1rem;">Designed intuitively for maximizing sensitivity and comfort.</p>
+                    <ul class="card-list">
+                        <li>Water-based formula</li>
+                        <li>Hypoallergenic</li>
+                        <li>Toy and condom safe</li>
+                        <li>Long-lasting glide</li>
+                    </ul>
+                </div>
+
+                <!-- Scented Candle Set -->
+                <div class="product-card">
+                    <div class="image-wrapper" style="margin-bottom: 1.5rem; height: 300px; background: #111;">
+                        <img src="products/candle.png" alt="Scented Candle Set" style="height: 100%; width: 100%; object-fit: contain;">
+                    </div>
+                    <h3 class="card-title">Scented Candle Set</h3>
+                    <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1rem;">Set the right mood, warmly lit to bring focus on each other.</p>
+                    <ul class="card-list">
+                        <li>Natural soy wax</li>
+                        <li>Aphrodisiac scents</li>
+                        <li>Low melting point</li>
+                        <li>Elegant black glass jars</li>
+                    </ul>
+                </div>
+
+                <!-- The Confidence Kit -->
+                <div class="product-card">
+                    <div class="image-wrapper" style="margin-bottom: 1.5rem; height: 300px; background: #111;">
+                        <img src="products/kit.png" alt="The Confidence Kit" style="height: 100%; width: 100%; object-fit: contain;">
+                    </div>
+                    <h3 class="card-title">The Confidence Kit</h3>
+                    <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1rem;">The ultimate bundle for taking your intimacy to the next level.</p>
+                    <ul class="card-list">
+                        <li>Complete intimacy set</li>
+                        <li>Great value bundle</li>
+                        <li>Premium matte black packaging</li>
+                        <li>Includes spray, oil, and wipes</li>
+                    </ul>
+                </div>
+
+                <!-- Travel Essentials Pack -->
+                <div class="product-card">
+                    <div class="image-wrapper" style="margin-bottom: 1.5rem; height: 300px; background: #111;">
+                        <img src="products/travel.png" alt="Travel Essentials Pack" style="height: 100%; width: 100%; object-fit: contain;">
+                    </div>
+                    <h3 class="card-title">Travel Essentials Pack</h3>
+                    <p class="section-desc" style="font-size: 0.9rem; margin-bottom: 1rem;">Everything you need, securely tucked in a discreet pouch.</p>
+                    <ul class="card-list">
+                        <li>TSA-approved sizes</li>
+                        <li>Vegan leather pouch</li>
+                        <li>Spill-proof containers</li>
+                        <li>Discreet and chic</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Specs -->
+        <section class="section" id="technical">
+            <span class="content-label">Manufacturing Standards</span>
+            <h2 class="section-title">Technical Requirements</h2>
+            <p class="section-desc">We maintain a 'Zero Compromise' policy on ingredient integrity and packaging
+                sustainability.</p>
+
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Standard Requirement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ingredient Sourcing</td>
+                        <td>Cruelty-free, Vegan, Sustainably harvested botanicals.</td>
+                    </tr>
+                    <tr>
+                        <td>Formulation Safety</td>
+                        <td>Hypoallergenic, Paraben-free, No synthetic dyes.</td>
+                    </tr>
+                    <tr>
+                        <td>Packaging Aesthetic</td>
+                        <td>Matte Black Glass, Metallic Gold Accents, Recyclable Cardboard.</td>
+                    </tr>
+                    <tr>
+                        <td>Compliance</td>
+                        <td>CDSCO (Central Drugs Standard Control Organisation) & BIS standards compliant.</td>
+                    </tr>
+                    <tr>
+                        <td>Market Focus</td>
+                        <td>Primarily India (Testing & Initial Launch).</td>
+                    </tr>
+                    <tr>
+                        <td>Discretion</td>
+                        <td>Minimalist labeling, non-suggestive product names.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top: 3rem; padding: 2rem; background: rgba(197, 160, 89, 0.05); border-radius: 20px; border-left: 4px solid var(--accent-color);">
+                <h3 class="card-title" style="margin-bottom: 1rem;">Production & Partnership Model</h3>
+                <p class="section-desc" style="margin-bottom: 0;">We are currently looking to <strong>outsource packaging and content manufacturing</strong> to specialized partners in <strong>Gujarat, India</strong>. While production is decentralized to regional experts, Popitdaddy retains <strong>100% internal control</strong> over quality benchmarks, formulation performance, and final brand approval to ensure a consistent premium experience.</p>
+            </div>
+        </section>
+
+        <!-- End User Experience -->
+        <section class="section" id="experience">
+            <span class="content-label" style="text-align: center; display: block;">The Sensory Promise</span>
+            <h2 class="section-title" style="text-align: center;">What the User Feels</h2>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3 class="card-title">Absolute Command</h3>
+                    <p class="section-desc">The psychological weight of performance anxiety is replaced by a quiet,
+                        steady confidence. The user feels in control of their body, allowing them to remain mentally
+                        present and emotionally available.</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="card-title">Heightened Awakening</h3>
+                    <p class="section-desc">A subtle, localized warming sensation that signals the transition into
+                        intimacy. Every touch is magnified; every movement is more intentional. The body feels
+                        responsive, primed, and alive.</p>
+                </div>
+
+                <div class="product-card">
+                    <h3 class="card-title">Sophisticated Sanctuary</h3>
+                    <p class="section-desc">From the weight of the matte glass to the complex sillage of the fragrance,
+                        the user feels they are participating in a ritual, not a routine. It is an experience of
+                        unapologetic luxury and self-care.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <h2 class="section-title">The Future of Intimacy</h2>
+        <p style="margin-top: 1rem;"><a href="https://popitdaddy.com" target="_blank" style="color: var(--text-primary); text-decoration: none; opacity: 0.8;">www.popitdaddy.com</a></p>
+        <p style="margin-top: 3rem; color: var(--text-secondary); font-size: 0.8rem;">&copy; 2026 Popitdaddy Wellness. Confidential Brief.</p>
+    </footer>
+
+    <script>
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth Scroll Logic
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
